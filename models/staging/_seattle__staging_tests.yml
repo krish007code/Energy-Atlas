@@ -1,0 +1,167 @@
+models:
+  - name: staging__stg_seattle_building_energy
+    data_tests:
+      - unique_pair:
+          arguments:
+            first_column: property_id
+            second_column: reporting_year
+    columns:
+      - name: property_id
+        data_tests:
+          - not_null
+          - value_rule:
+              name: property_id_is_nonblank
+              arguments:
+                condition: "property_id <> ''"
+      - name: reporting_year
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2023, 2024]
+                quote: false
+      - name: building_type
+        data_tests:
+          - not_null
+          - value_rule:
+              name: property_building_type_is_nonblank
+              arguments:
+                condition: "building_type <> ''"
+          - relationships:
+              arguments:
+                to: ref('source_building_type')
+                field: buildingtype
+              config:
+                severity: warn
+      - name: epa_property_type
+        data_tests:
+          - value_rule:
+              name: epa_property_type_has_no_missing_markers
+              arguments:
+                condition: "epa_property_type is null or lower(trim(epa_property_type)) not in ('', 'na', 'n/a')"
+      - name: neighborhood
+        data_tests:
+          - value_rule:
+              name: property_neighborhood_is_known
+              arguments:
+                condition: "neighborhood is not null and trim(neighborhood) <> ''"
+              config:
+                severity: warn
+      - name: year_built
+        data_tests:
+          - value_rule:
+              name: property_construction_year_is_plausible
+              arguments:
+                condition: "year_built is null or year_built between 1 and reporting_year"
+              config:
+                severity: warn
+      - name: floor_count
+        data_tests:
+          - value_rule:
+              name: property_floor_count_is_nonnegative
+              arguments:
+                condition: "floor_count is null or floor_count >= 0"
+          - value_rule:
+              name: property_floor_count_is_nonzero
+              arguments:
+                condition: "floor_count is null or floor_count <> 0"
+              config:
+                severity: warn
+      - name: gross_floor_area_sqft
+        data_tests:
+          - value_rule:
+              name: property_floor_area_is_positive
+              arguments:
+                condition: "gross_floor_area_sqft is null or (isfinite(gross_floor_area_sqft) and gross_floor_area_sqft > 0)"
+          - value_rule:
+              name: property_floor_area_is_known
+              arguments:
+                condition: "gross_floor_area_sqft is not null"
+              config:
+                severity: warn
+      - name: energy_star_score
+        data_tests:
+          - value_rule:
+              name: energy_star_score_is_in_range
+              arguments:
+                condition: "energy_star_score is null or energy_star_score between 1 and 100"
+      - name: site_eui_kbtu_per_sqft
+        data_tests:
+          - value_rule:
+              name: site_eui_is_nonnegative_and_finite
+              arguments:
+                condition: "site_eui_kbtu_per_sqft is null or (isfinite(site_eui_kbtu_per_sqft) and site_eui_kbtu_per_sqft >= 0)"
+      - name: weather_normalized_site_eui_kbtu_per_sqft
+        data_tests:
+          - value_rule:
+              name: weather_normalized_site_eui_is_nonnegative_and_finite
+              arguments:
+                condition: "weather_normalized_site_eui_kbtu_per_sqft is null or (isfinite(weather_normalized_site_eui_kbtu_per_sqft) and weather_normalized_site_eui_kbtu_per_sqft >= 0)"
+      - name: annual_site_energy_kbtu
+        data_tests:
+          - value_rule:
+              name: annual_site_energy_is_nonnegative_and_finite
+              arguments:
+                condition: "annual_site_energy_kbtu is null or (isfinite(annual_site_energy_kbtu) and annual_site_energy_kbtu >= 0)"
+      - name: total_ghg_emissions
+        data_tests:
+          - value_rule:
+              name: total_ghg_emissions_is_nonnegative_and_finite
+              arguments:
+                condition: "total_ghg_emissions is null or (isfinite(total_ghg_emissions) and total_ghg_emissions >= 0)"
+      - name: ghg_emissions_intensity
+        data_tests:
+          - value_rule:
+              name: ghg_emissions_intensity_is_nonnegative_and_finite
+              arguments:
+                condition: "ghg_emissions_intensity is null or (isfinite(ghg_emissions_intensity) and ghg_emissions_intensity >= 0)"
+      - name: compliance_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Compliant","Not Compliant"]
+      - name: compliance_issue
+        description: Source issue label. Checked alongside compliance status by the building energy business warning test.
+
+  - name: staging__stg_seattle_peer_benchmarks
+    data_tests:
+      - unique_pair:
+          arguments:
+            first_column: building_type
+            second_column: reporting_year
+    columns:
+      - name: reporting_year
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2023, 2024]
+                quote: false
+      - name: building_type
+        data_tests:
+          - not_null
+          - value_rule:
+              name: peer_building_type_is_nonblank
+              arguments:
+                condition: "building_type <> ''"
+          - relationships:
+              arguments:
+                to: ref('benchmark_building_type')
+                field: buildingtype
+              config:
+                severity: warn
+      - name: benchmark_property_count
+        data_tests:
+          - not_null
+          - value_rule:
+              name: benchmark_property_count_is_positive
+              arguments:
+                condition: "benchmark_property_count > 0"
+      - name: median_weather_normalized_site_eui_kbtu_per_sqft
+        data_tests:
+          - not_null
+          - value_rule:
+              name: benchmark_median_eui_is_positive_and_finite
+              arguments:
+                condition: "isfinite(median_weather_normalized_site_eui_kbtu_per_sqft) and median_weather_normalized_site_eui_kbtu_per_sqft > 0"

@@ -1,0 +1,4 @@
+source_building_type,benchmark_building_type
+Multifamily LR (1-4),Low-Rise Multifamily
+Multifamily MR (5-9),Mid-Rise Multifamily
+Multifamily HR (10+),High-Rise Multifamily

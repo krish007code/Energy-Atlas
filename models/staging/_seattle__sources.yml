@@ -1,0 +1,33 @@
+sources:
+  - name: seattle
+    description: Raw Seattle building energy and peer benchmark data loaded by scripts/ingest_seattle.py.
+    database: database
+    schema: raw
+    tables:
+      - name: building_energy
+        description: Seattle Building Energy Benchmarking records for 2023 and 2024.
+        columns:
+          - name: osebuildingid
+          - name: datayear
+          - name: buildingtype
+          - name: epapropertytype
+          - name: neighborhood
+          - name: yearbuilt
+          - name: numberoffloors
+          - name: propertygfatotal
+          - name: energystarscore
+          - name: siteeui_kbtu_sf
+          - name: siteeuiwn_kbtu_sf
+          - name: siteenergyuse_kbtu
+          - name: totalghgemissions
+          - name: ghgemissionsintensity
+          - name: compliancestatus
+          - name: complianceissue
+
+      - name: peer_benchmarks
+        description: Seattle peer-building energy-use benchmarks for 2023 and 2024.
+        columns:
+          - name: datayear
+          - name: buildingtype
+          - name: buildings
+          - name: median_eui_wn

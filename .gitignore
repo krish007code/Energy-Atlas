@@ -1,0 +1,28 @@
+
+.env
+# Created by https://www.toptal.com/developers/gitignore/api/dbt
+# Edit at https://www.toptal.com/developers/gitignore?templates=dbt
+
+### dbt ###
+target/
+dbt_modules/
+dbt_packages/
+logs/
+
+# End of https://www.toptal.com/developers/gitignore/api/dbt
+# Local Seattle API snapshots
+/data/raw/
+dbt_internal_packages/
+/data/warehouse/
+
+# Local environments, editor settings, and credentials
+/.venv/
+/.vscode/
+__pycache__/
+*.py[cod]
+*.duckdb
+*.duckdb.wal
+profiles.yml
+.user.yml
+.env.*
+!.env.example

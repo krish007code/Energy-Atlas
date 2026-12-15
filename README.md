@@ -1,6 +1,6 @@
 # Energy Atlas
 
-Energy Atlas is a portfolio project about energy use and greenhouse gas emissions in Seattle buildings. I built it after finishing my third semester and taking a Data Analytics course. I wanted to see whether I could take a public dataset from collection and cleaning through to something an assessor or an outreach coordinator could actually use.
+Energy Atlas is a analytical project about energy use and greenhouse gas emissions in Seattle buildings. I built it after finishing my third semester and taking a Data Analytics course. I wanted to see whether I could take a public dataset from collection and cleaning through to something an assessor or an outreach coordinator could actually use.
 
 I worked with Seattle's 2023 and 2024 benchmarking records. The project has two practical outputs. A Tableau dashboard helps an assessor review 15 priority properties. An Excel workbook helps an outreach coordinator plan how many multifamily properties the team can contact with its available staff hours.
 

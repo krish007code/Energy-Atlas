@@ -13,7 +13,7 @@ crosswalk as (
 
 benchmarks as (
 
-    select * from {{ ref('staging__stg_seattle_peer_benchmarks') }}
+    select * from {{ ref('stg_seattle__peer_benchmarks') }}
 
 )
 

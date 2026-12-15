@@ -12,11 +12,6 @@
         'siteenergyuse_kbtu': 'double',
         'totalghgemissions': 'double',
         'ghgemissionsintensity': 'double'
-    },
-    'peer_benchmarks': {
-        'datayear': 'integer',
-        'buildings': 'integer',
-        'median_eui_wn': 'double'
     }
 } %}
 

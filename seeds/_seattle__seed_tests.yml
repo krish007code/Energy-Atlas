@@ -37,3 +37,46 @@ seeds:
               arguments:
                 to: ref('benchmark_building_type')
                 field: buildingtype
+
+  - name: seattle_peer_benchmarks_2023
+    description: >
+      Fixed 2023 snapshot of published Seattle performance ranges (sfav-5thy),
+      exported from the previously ingested Seattle API records.
+      The median is weather-normalized site EUI in kBtu per square foot per year.
+    columns:
+      - name: reporting_year
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [2023]
+                quote: false
+
+  - name: seattle_peer_benchmarks_2024
+    description: >
+      Fixed 2024 snapshot of published Seattle performance ranges (sfav-5thy).
+      The median is weather-normalized site EUI in kBtu per square foot per year.
+    columns:
+      - name: reporting_year
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [2024]
+                quote: false
+
+  - name: seattle_nonresidential_epa_crosswalk
+    description: >
+      Direct label matches from observed 2024 NonResidential EPA property types
+      to published Seattle benchmark categories. Size-split office and generic
+      Other categories require separate mapping rules.
+    columns:
+      - name: epa_property_type
+        data_tests:
+          - not_null
+          - unique
+      - name: benchmark_building_type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seattle_peer_benchmarks_2024')
+                field: building_type

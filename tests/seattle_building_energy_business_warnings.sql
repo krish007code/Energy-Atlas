@@ -2,7 +2,7 @@
 
 with building_energy as (
 
-    select * from {{ ref('staging__stg_seattle_building_energy') }}
+    select * from {{ ref('stg_seattle__building_energy') }}
 
 )
 
@@ -27,5 +27,6 @@ where
     )
     or (
         compliance_status = 'Compliant'
-        and compliance_issue is not null and compliance_issue <> 'No Issue'
+        and nullif(compliance_issue, '') is not null
+        and compliance_issue <> 'No Issue'
     )

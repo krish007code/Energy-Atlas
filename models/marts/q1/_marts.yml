@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: mart_assessment_unusual_peer_use_2024
+    description: >
+      One row per 2024 Seattle property with a calculable peer gap. The gap
+      is the absolute percentage difference from its published peer median.
+    columns:
+      - name: property_id
+        data_tests: [unique, not_null]
+  - name: mart_assessment_eui_increase_2024
+    description: >
+      One row per property with observed 2023 and 2024 EUI and a positive
+      increase. Dense rank orders by the increase in kBtu/ft²/year.
+    columns:
+      - name: property_id
+        data_tests: [unique, not_null]
+
+  - name: mart_assessment_ghg_by_building_type_2024
+    description: >
+      One row per 2024 property with a calculable absolute GHG intensity gap
+      against the observed median for its building type. Dense rank orders
+      the largest absolute percentage gaps first.
+    columns:
+      - name: property_id
+        data_tests: [unique, not_null]
+
+  - name: mart_assessment_ghg_by_floor_area_2024
+    description: >
+      One row per 2024 property with a calculable absolute GHG intensity gap
+      against the observed median for its gross floor area band. Dense rank orders
+      the largest absolute percentage gaps first.
+    columns:
+      - name: property_id
+        data_tests: [unique, not_null]

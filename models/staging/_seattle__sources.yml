@@ -1,6 +1,6 @@
 sources:
   - name: seattle
-    description: Raw Seattle building energy and peer benchmark data loaded by scripts/ingest_seattle.py.
+    description: Raw Seattle building energy data loaded by scripts/ingest_seattle.py.
     database: database
     schema: raw
     tables:
@@ -23,11 +23,3 @@ sources:
           - name: ghgemissionsintensity
           - name: compliancestatus
           - name: complianceissue
-
-      - name: peer_benchmarks
-        description: Seattle peer-building energy-use benchmarks for 2023 and 2024.
-        columns:
-          - name: datayear
-          - name: buildingtype
-          - name: buildings
-          - name: median_eui_wn

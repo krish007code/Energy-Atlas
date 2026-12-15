@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-toolsai.jupyter",
+    "dbtlabsinc.dbt",
+    "sqlfluff.vscode-sqlfluff",
+    "caioricciuti.vs-duckdb-viewer"
+  ]
+}

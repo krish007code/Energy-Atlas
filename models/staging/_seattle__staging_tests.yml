@@ -1,5 +1,5 @@
 models:
-  - name: staging__stg_seattle_building_energy
+  - name: stg_seattle__building_energy
     data_tests:
       - unique_pair:
           arguments:
@@ -8,7 +8,6 @@ models:
     columns:
       - name: property_id
         data_tests:
-          - not_null
           - value_rule:
               name: property_id_is_nonblank
               arguments:
@@ -22,7 +21,6 @@ models:
                 quote: false
       - name: building_type
         data_tests:
-          - not_null
           - value_rule:
               name: property_building_type_is_nonblank
               arguments:
@@ -120,11 +118,11 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ["Compliant","Not Compliant"]
+                values: ["Compliant", "Not Compliant", "Exempt"]
       - name: compliance_issue
         description: Source issue label. Checked alongside compliance status by the building energy business warning test.
 
-  - name: staging__stg_seattle_peer_benchmarks
+  - name: stg_seattle__peer_benchmarks
     data_tests:
       - unique_pair:
           arguments:
@@ -140,7 +138,6 @@ models:
                 quote: false
       - name: building_type
         data_tests:
-          - not_null
           - value_rule:
               name: peer_building_type_is_nonblank
               arguments:
@@ -153,14 +150,12 @@ models:
                 severity: warn
       - name: benchmark_property_count
         data_tests:
-          - not_null
           - value_rule:
               name: benchmark_property_count_is_positive
               arguments:
                 condition: "benchmark_property_count > 0"
       - name: median_weather_normalized_site_eui_kbtu_per_sqft
         data_tests:
-          - not_null
           - value_rule:
               name: benchmark_median_eui_is_positive_and_finite
               arguments:

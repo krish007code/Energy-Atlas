@@ -1,0 +1,24 @@
+reporting_year,building_type,benchmark_property_count,median_weather_normalized_site_eui_kbtu_per_sqft
+2023,College/University,24,46.6
+2023,Distribution Center,37,23.0
+2023,High-Rise Multifamily,135,43.2
+2023,Hospital,11,184.8
+2023,Hotel,80,65.6
+2023,K-12 School,145,38.1
+2023,Laboratory,26,197.4
+2023,Large Office,184,43.0
+2023,Low-Rise Multifamily,1032,29.7
+2023,Medical Office,45,72.9
+2023,Mid-Rise Multifamily,782,33.0
+2023,Mixed Use Property,143,60.6
+2023,Non-Refrigerated Warehouse,139,27.6
+2023,Other,270,63.6
+2023,Refrigerated Warehouse,13,44.4
+2023,Residence Hall/Dormitory,12,47.0
+2023,Restaurant,9,148.5
+2023,Retail Store,61,46.5
+2023,Self-Storage Facility,38,14.2
+2023,Senior Living Community,44,61.2
+2023,Small- and Mid-Sized Office,284,43.8
+2023,Supermarket/Grocery Store,34,213.5
+2023,Worship Facility,58,34.9

@@ -1,28 +1,60 @@
-
-.env
-# Created by https://www.toptal.com/developers/gitignore/api/dbt
-# Edit at https://www.toptal.com/developers/gitignore?templates=dbt
-
-### dbt ###
-target/
-dbt_modules/
-dbt_packages/
-logs/
-
-# End of https://www.toptal.com/developers/gitignore/api/dbt
-# Local Seattle API snapshots
-/data/raw/
-dbt_internal_packages/
-/data/warehouse/
-
-# Local environments, editor settings, and credentials
-/.venv/
-/.vscode/
+# Python and Jupyter
+.venv/
 __pycache__/
 *.py[cod]
-*.duckdb
-*.duckdb.wal
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.ipython/
+.jupyter/
+profile_default/
+ipython_config.py
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# dbt build output and local profiles
+/target/
+/logs/
+/dbt_modules/
+/dbt_packages/
+/dbt_internal_packages/
 profiles.yml
 .user.yml
+
+# Local snapshots, DuckDB files, and regenerated mart exports
+/data/raw/
+/data/warehouse/
+/data/exports/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# Share extension recommendations with contributors
+/.vscode/*
+!/.vscode/extensions.json
+.vscode-test/
+.vscode-test-web/
+.vscode-server/
+.vscode-server-insiders/
+*.vsix
+
+# Local environment files and credentials
+.env
 .env.*
 !.env.example
+
+# OS metadata and spreadsheet lock files
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+.~lock.*#
+
+# These folders already contain project files
+/macros/.gitkeep
+/seeds/.gitkeep
+/tests/.gitkeep

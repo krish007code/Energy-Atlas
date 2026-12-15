@@ -27,10 +27,6 @@ SOURCES = {
             "compliancestatus", "complianceissue",
         ),
     ),
-    "peer_benchmarks": (
-        "sfav-5thy",
-        ("datayear", "buildingtype", "buildings", "median_eui_wn"),
-    ),
 }
 
 

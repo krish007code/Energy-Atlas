@@ -70,6 +70,8 @@ The prefilled example schedules **12 initial contacts at 15 minutes each** and *
 
 ## Reproduce the project locally
 
+[Download the setup walkthrough (MP4)](deliverables/energy-atlas-setup.mp4)
+
 To view the finished work, open the deliverable links above. To rebuild the analysis, install [uv](https://docs.astral.sh/uv/getting-started/installation/), clone the repository, and run the commands below from its root. The environment uses Python 3.12 and the checked-in lockfile. An internet connection is needed to install dependencies and fetch the Seattle records.
 
 ### 1. Install the environment and create the local database
